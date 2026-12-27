@@ -243,7 +243,7 @@ end
 --- to the manual_groupings table.
 local function restore_pinned_buffers()
   local pinned = vim.g[PINNED_KEY]
-  if not pinned then return end
+  if not pinned or pinned == "" then return end
   local manual_groupings = vim.split(pinned, ",") or {}
   for _, path in ipairs(manual_groupings) do
     local buf_id = fn.bufnr(path --[[@as integer]])
